@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayBridge - Service de Recharge & Abonnements Express</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome pour icônes CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* CSS pour l'effet de défilement continu des bandes */
+    @keyframes marquee-left {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marquee-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .animate-marquee-left {
+      display: flex;
+      width: 200%;
+      animation: marquee-left 25s linear infinite;
+    }
+    .animate-marquee-right {
+      display: flex;
+      width: 200%;
+      animation: marquee-right 25s linear infinite;
+    }
+    .animate-marquee-left:hover, .animate-marquee-right:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+
+  <!-- 1. BARRE DE NAVIGATION -->
+  <nav class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- LOGO PAYBRIDGE -->
+      <a href="#accueil" class="flex items-center gap-3">
+        <!-- Place réservée pour ton futur logo image -->
+        <div class="w-9 h-9 rounded-lg bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 font-bold text-xl">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <span class="font-extrabold text-xl tracking-tight text-white">PayBridge</span>
+      </a>
+
+      <!-- LIENS NAVIGATION -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#accueil" class="hover:text-blue-400 transition">Accueil</a>
+        <a href="#paliers" class="hover:text-blue-400 transition">Données sur les Paliers</a>
+        <a href="#calculatrice" class="hover:text-blue-400 transition">Calculatrice</a>
+        <a href="#infos" class="hover:text-blue-400 transition">Infos & Groupe</a>
+      </div>
+
+      <!-- BOUTON REJOINDRE LE GROUPE -->
+      <a href="https://chat.whatsapp.com/TON_LIEN_DE_GROUPE" target="_blank" rel="noopener"
+         class="bg-emerald-600/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/20 px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition">
+        <i class="fa-brands fa-whatsapp text-sm"></i>
+        <span class="hidden sm:inline">Groupe Officiel</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- 2. SECTION HERO -->
+  <header id="accueil" class="max-w-4xl mx-auto px-4 pt-12 pb-6 text-center space-y-4">
+    <span class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-xs font-semibold">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Paiements Internationaux & Abonnements Express</span>
+    </span>
+
+    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+      Effectuez vos paiements en ligne sans blocage bancaire.
+    </h1>
+
+    <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+      Calculez votre montant exact, obtenez le tarif final avec nos frais fixes transparents, et validez votre demande directement sur WhatsApp.
+    </p>
+  </header>
+
+  <!-- 3. BANDEAU CROISÉ DÉFILANT DES SERVICES COMPATIBLES -->
+  <section class="py-6 overflow-hidden relative space-y-3 bg-slate-900/30 border-y border-slate-800/60 my-4">
+    <!-- Overlay de dégradé sur les bords pour l'effet de fondu -->
+    <div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-slate-950 to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-slate-950 to-transparent z-10 pointer-events-none"></div>
+
+    <!-- BANDE 1 : Défilement vers la gauche -->
+    <div class="animate-marquee-left">
+      <!-- 8 Cartes (Dupliquées x2 pour boucle infinie) -->
+      <div class="flex gap-4 pr-4">
+        <!-- Item -->
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <!-- Emplacement Logo Plateforme -->
+            <i class="fa-brands fa-netflix text-red-500 text-xl"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Netflix</p>
+            <p class="text-[10px] text-slate-400 truncate">Streaming Video</p>
+          </div>
+        </div>
+
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-robot text-emerald-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">OpenAI ChatGPT</p>
+            <p class="text-[10px] text-slate-400 truncate">Intelligence Artificielle</p>
+          </div>
+        </div>
+
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-aws text-amber-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Amazon Web Services</p>
+            <p class="text-[10px] text-slate-400 truncate">Serveur & Cloud</p>
+          </div>
+        </div>
+
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-spotify text-emerald-500 text-xl"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Spotify</p>
+            <p class="text-[10px] text-slate-400 truncate">Musique Premium</p>
+          </div>
+        </div>
+
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-apple text-slate-200 text-xl"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Apple Services</p>
+            <p class="text-[10px] text-slate-400 truncate">iCloud & Apps</p>
+          </div>
+        </div>
+
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-palette text-cyan-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Canva Pro</p>
+            <p class="text-[10px] text-slate-400 truncate">Design Graphique</p>
+          </div>
+        </div>
+      </div>
+      <!-- Duplication pour le loop CSS -->
+      <div class="flex gap-4 pr-4">
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-netflix text-red-500 text-xl"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Netflix</p>
+            <p class="text-[10px] text-slate-400 truncate">Streaming Video</p>
+          </div>
+        </div>
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-robot text-emerald-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">OpenAI ChatGPT</p>
+            <p class="text-[10px] text-slate-400 truncate">Intelligence Artificielle</p>
+          </div>
+        </div>
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-aws text-amber-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Amazon Web Services</p>
+            <p class="text-[10px] text-slate-400 truncate">Serveur & Cloud</p>
+          </div>
+        </div>
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-spotify text-emerald-500 text-xl"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Spotify</p>
+            <p class="text-[10px] text-slate-400 truncate">Musique Premium</p>
+          </div>
+        </div>
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-apple text-slate-200 text-xl"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Apple Services</p>
+            <p class="text-[10px] text-slate-400 truncate">iCloud & Apps</p>
+          </div>
+        </div>
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-palette text-cyan-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Canva Pro</p>
+            <p class="text-[10px] text-slate-400 truncate">Design Graphique</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANDE 2 : Défilement vers la droite -->
+    <div class="animate-marquee-right">
+      <div class="flex gap-4 pr-4">
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-google text-blue-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Google One / Cloud</p>
+            <p class="text-[10px] text-slate-400 truncate">Stockage & Services</p>
+          </div>
+        </div>
+
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-facebook text-blue-600 text-xl"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Meta Ads</p>
+            <p class="text-[10px] text-slate-400 truncate">Publicités Facebook/Insta</p>
+          </div>
+        </div>
+
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-adobe text-red-600 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Adobe Creative</p>
+            <p class="text-[10px] text-slate-400 truncate">Photoshop & Suite</p>
+          </div>
+        </div>
+
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-gamepad text-indigo-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Steam & Jeux Video</p>
+            <p class="text-[10px] text-slate-400 truncate">Achats de Jeux</p>
+          </div>
+        </div>
+      </div>
+      <!-- Duplication -->
+      <div class="flex gap-4 pr-4">
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-google text-blue-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Google One / Cloud</p>
+            <p class="text-[10px] text-slate-400 truncate">Stockage & Services</p>
+          </div>
+        </div>
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-facebook text-blue-600 text-xl"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Meta Ads</p>
+            <p class="text-[10px] text-slate-400 truncate">Publicités Facebook/Insta</p>
+          </div>
+        </div>
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-adobe text-red-600 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Adobe Creative</p>
+            <p class="text-[10px] text-slate-400 truncate">Photoshop & Suite</p>
+          </div>
+        </div>
+        <div class="w-48 h-16 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-gamepad text-indigo-400 text-lg"></i>
+          </div>
+          <div class="overflow-hidden text-left">
+            <p class="text-xs font-bold text-white truncate">Steam & Jeux Video</p>
+            <p class="text-[10px] text-slate-400 truncate">Achats de Jeux</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-16 flex-1 w-full">
+
+    <!-- 4. SECTION TABLEAU DES PALIERS -->
+    <section id="paliers" class="space-y-6">
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl font-bold text-white flex items-center justify-center gap-2">
+          <i class="fa-solid fa-table-list text-blue-500"></i>
+          <span>Grille Officielle des Paliers de Frais</span>
+        </h2>
+        <p class="text-slate-400 text-xs sm:text-sm">
+          Structure transparente : Vous payez le montant exact requis + le surplus de frais fixe correspondant à votre tranche.
+        </p>
+      </div>
+
+      <!-- TABLEAU DES PALIERS -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-800/80 text-slate-300 border-b border-slate-700/80 text-xs uppercase tracking-wider">
+                <th class="p-4 font-bold">Niveau / Tier</th>
+                <th class="p-4 font-bold">Tranche du Montant Requis</th>
+                <th class="p-4 font-bold">Surplus de Frais Fixe</th>
+                <th class="p-4 font-bold text-right">Détail des Frais</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80 text-slate-300">
+              <tr class="hover:bg-slate-800/40 transition">
+                <td class="p-4 font-bold text-blue-400">Palier 1</td>
+                <td class="p-4 font-medium text-white">0 CFA à 10 000 CFA</td>
+                <td class="p-4 font-black text-emerald-400">+ 2 500 CFA</td>
+                <td class="p-4 text-xs text-slate-400 text-right">Frais réseaux (1 500 F) + Service (1 000 F)</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition bg-slate-900/40">
+                <td class="p-4 font-bold text-blue-400">Palier 2</td>
+                <td class="p-4 font-medium text-white">10 001 CFA à 50 000 CFA</td>
+                <td class="p-4 font-black text-emerald-400">+ 3 500 CFA</td>
+                <td class="p-4 text-xs text-slate-400 text-right">Frais réseaux (2 500 F) + Service (1 000 F)</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition">
+                <td class="p-4 font-bold text-blue-400">Palier 3</td>
+                <td class="p-4 font-medium text-white">50 001 CFA à 72 000 CFA</td>
+                <td class="p-4 font-black text-emerald-400">+ 4 500 CFA</td>
+                <td class="p-4 text-xs text-slate-400 text-right">Frais réseaux (3 500 F) + Service (1 000 F)</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition bg-slate-900/40">
+                <td class="p-4 font-bold text-blue-400">Palier 4</td>
+                <td class="p-4 font-medium text-white">72 001 CFA à 100 000 CFA</td>
+                <td class="p-4 font-black text-emerald-400">+ 5 500 CFA</td>
+                <td class="p-4 text-xs text-slate-400 text-right">Frais réseaux (4 500 F) + Service (1 000 F)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION CALCULATRICE DYNAMIQUE -->
+    <section id="calculatrice" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative">
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl font-bold text-white flex items-center justify-center gap-2">
+          <i class="fa-solid fa-calculator text-blue-500"></i>
+          <span>Calculatrice de Montant en Temps Réel</span>
+        </h2>
+        <p class="text-slate-400 text-xs sm:text-sm">
+          Saisissez le montant de votre achat, choisissez la devise et obtenez instantanément le total à payer en Mobile Money.
+        </p>
+      </div>
+
+      <div class="max-w-xl mx-auto space-y-5">
+        <!-- FORMULAIRE SAISIE -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- CHAMP MONTANT -->
+          <div class="sm:col-span-2 space-y-1">
+            <label class="block text-xs font-semibold text-slate-400">Montant du Service Requis :</label>
+            <input type="number" id="calc-amount" placeholder="Ex: 20" value="10" min="1"
+                   class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white font-bold focus:border-blue-500 focus:outline-none transition">
+          </div>
+
+          <!-- SELECTION DEVISE -->
+          <div class="space-y-1">
+            <label class="block text-xs font-semibold text-slate-400">Devise :</label>
+            <select id="calc-currency" 
+                    class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-white font-bold focus:border-blue-500 focus:outline-none transition">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="USDT">USDT (₮)</option>
+              <option value="XOF">XOF (CFA)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CHAMP CODE PROMO (POURCENTAGE DE RÉDUCTION SUR LA COMMISSION DE 1000F) -->
+        <div class="space-y-1">
+          <label class="block text-xs font-semibold text-slate-400">Code Promo (% Réduction sur frais de service 1 000 F) :</label>
+          <div class="flex gap-2">
+            <input type="text" id="calc-promo" placeholder="Ex: PROMO50, PROMO100 ou 50" 
+                   class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white font-mono uppercase focus:border-blue-500 focus:outline-none">
+            <button onclick="calculate()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2.5 rounded-xl text-xs font-bold transition">
+              Appliquer
+            </button>
+          </div>
+          <p id="promo-status" class="text-[11px] hidden"></p>
+        </div>
+
+        <!-- AFFICHAGE RÉSULTAT -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex justify-between items-center text-xs text-slate-400">
+            <span>Taux appliqué (Fourchette haute) :</span>
+            <span id="res-rate" class="font-mono text-slate-200">1 USD = 650 CFA</span>
+          </div>
+
+          <div class="flex justify-between items-center text-xs text-slate-400">
+            <span>Montant convertible (Arrondi béninois) :</span>
+            <span id="res-base-xof" class="font-mono text-slate-200">6 500 CFA</span>
+          </div>
+
+          <div class="flex justify-between items-center text-xs text-slate-400">
+            <span>Surplus Palier de Frais appliqué :</span>
+            <span id="res-fee-xof" class="font-mono text-emerald-400 font-bold">+ 2 500 CFA (Palier 1)</span>
+          </div>
+
+          <!-- LIGNE RÉDUCTIONS SUR LA COMMISSION -->
+          <div id="res-discount-row" class="flex justify-between items-center text-xs text-amber-400 hidden">
+            <span>Réduction sur commission (1 000 F) :</span>
+            <span id="res-discount-xof" class="font-mono font-bold">- 0 CFA</span>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+            <span class="text-sm font-bold text-white">TOTAL FINAL À PAYER :</span>
+            <span id="res-total-xof" class="text-2xl font-black text-blue-400">9 000 CFA</span>
+          </div>
+        </div>
+
+        <!-- BOUTON COMMANDER VIA CALCULATRICE -->
+        <button onclick="openOrderModal()" 
+                class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Demander une commande avec ce montant</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. SECTION INFOS & ADHÉSION OBLIGATOIRE -->
+    <section id="infos" class="bg-gradient-to-r from-blue-950/40 via-slate-900 to-emerald-950/40 border border-slate-800 rounded-3xl p-8 text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-400 text-xl">
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+      <h2 class="text-2xl font-bold text-white">Groupe d'Information Officiel PayBridge</h2>
+      <p class="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto">
+        Rejoignez impérativement notre groupe WhatsApp pour recevoir la confirmation de vos opérations, le suivi du support et les mises à jour des tarifs en temps réel.
+      </p>
+      <div class="pt-2">
+        <a href="https://chat.whatsapp.com/TON_LIEN_DE_GROUPE" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Rejoindre le Groupe WhatsApp</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. FOOTER DE PAGE -->
+  <footer class="border-t border-slate-800 py-8 text-center text-xs text-slate-500 space-y-3">
+    <div class="flex items-center justify-center gap-2 text-slate-400 font-bold">
+      <!-- Emplacement mini logo -->
+      <i class="fa-solid fa-bolt text-blue-500"></i>
+      <span>PayBridge</span>
+    </div>
+    <p>&copy; 2026 PayBridge. Infrastructure de facilitation de paiement et abonnements digitaux.</p>
+  </footer>
+
+  <!-- 8. MODALE INTERACTIVE COMMANDE WHATSAPP -->
+  <div id="order-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl relative">
+      <!-- BOUTON FERMER -->
+      <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="space-y-1">
+        <h3 class="text-xl font-bold text-white">Finaliser la Commande</h3>
+        <p class="text-xs text-slate-400">Précisez le type d'abonnement ou de service désiré.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="space-y-1">
+          <label class="block text-xs font-semibold text-slate-400">Type de Service ou Nom du Site :</label>
+          <input type="text" id="modal-service" placeholder="Ex: Netflix, ChatGPT, Canva, AWS..." 
+                 class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none">
+        </div>
+
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1 text-xs">
+          <div class="flex justify-between text-slate-400">
+            <span>Montant Calculé :</span>
+            <span id="modal-summary-amount" class="text-white font-bold">0 CFA</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Code Promo appliqué :</span>
+            <span id="modal-summary-promo" class="text-emerald-400 font-bold">Aucun</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Service renseigné :</span>
+            <span id="modal-summary-service" class="text-blue-400 font-bold">Non précisé</span>
+          </div>
+        </div>
+
+        <button onclick="sendWhatsAppMessage()" 
+                class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-xl transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Envoyer la demande sur WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. LOGIQUE JAVASCRIPT CALCULATRICE & MODALE -->
+  <script>
+    // Configuration des Taux Forts (Plafond supérieur de sécurité)
+    const RATES = {
+      USD: 650,   // 1 USD = 650 CFA
+      EUR: 660,   // 1 EUR = 660 CFA
+      USDT: 675,  // 1 USDT = 675 CFA
+      XOF: 1      // 1 XOF = 1 CFA
+    };
+
+    // Commission fixe de référence (utilisée pour le calcul de la réduction en %)
+    const BASE_COMMISSION = 1000;
+
+    // Table d'équivalence des codes promo vers un pourcentage de réduction (%)
+    const PROMO_PERCENTAGES = {
+      'PROMO100': 100, // 100% de réduction sur les 1 000 F (-1 000 F)
+      'PROMO50': 50,   // 50% de réduction sur les 1 000 F (-500 F)
+      'PROMO25': 25,   // 25% de réduction sur les 1 000 F (-250 F)
+      'PROMO20': 20,   // 20% de réduction sur les 1 000 F (-200 F)
+      'PROMO10': 10    // 10% de réduction sur les 1 000 F (-100 F)
+    };
+
+    // Éléments du DOM
+    const inputAmount = document.getElementById('calc-amount');
+    const selectCurrency = document.getElementById('calc-currency');
+    const inputPromo = document.getElementById('calc-promo');
+    const promoStatus = document.getElementById('promo-status');
+    const resRate = document.getElementById('res-rate');
+    const resBaseXof = document.getElementById('res-base-xof');
+    const resFeeXof = document.getElementById('res-fee-xof');
+    const resDiscountRow = document.getElementById('res-discount-row');
+    const resDiscountXof = document.getElementById('res-discount-xof');
+    const resTotalXof = document.getElementById('res-total-xof');
+    const orderModal = document.getElementById('order-modal');
+    const modalServiceInput = document.getElementById('modal-service');
+
+    let currentCalculatedTotal = 0;
+    let currentAppliedDiscount = 0;
+    let currentAppliedPromoCode = "";
+
+    // Fonction d'arrondi à la béninoise (pas de centimes, paliers ronds)
+    function roundBeninStyle(amount) {
+      if (amount <= 0) return 0;
+      if (amount <= 1000) return Math.ceil(amount / 50) * 50;
+      if (amount <= 10000) return Math.ceil(amount / 100) * 100;
+      return Math.ceil(amount / 500) * 500;
+    }
+
+    // Détermination du surplus selon les Paliers Fixes (+ 1000F ajoutés aux frais réseaux)
+    function getFeeForAmount(baseXof) {
+      if (baseXof <= 10000) return { fee: 2500, label: "Palier 1 (+ 2 500 CFA)" };
+      if (baseXof <= 50000) return { fee: 3500, label: "Palier 2 (+ 3 500 CFA)" };
+      if (baseXof <= 72000) return { fee: 4500, label: "Palier 3 (+ 4 500 CFA)" };
+      return { fee: 5500, label: "Palier 4 (+ 5 500 CFA)" };
+    }
+
+    // Calculateur dynamique
+    function calculate() {
+      const rawAmount = parseFloat(inputAmount.value) || 0;
+      const currency = selectCurrency.value;
+      const rate = RATES[currency];
+
+      // 1. Conversion brute
+      const rawXof = rawAmount * rate;
+
+      // 2. Arrondi à la béninoise
+      const roundedBaseXof = roundBeninStyle(rawXof);
+
+      // 3. Calcul des frais selon palier
+      const feeObj = getFeeForAmount(roundedBaseXof);
+
+      // 4. Calcul du pourcentage de réduction sur la commission fixe de 1 000 F
+      const enteredCode = inputPromo.value.trim().toUpperCase();
+      let discountPercentage = 0;
+
+      if (enteredCode !== "") {
+        if (PROMO_PERCENTAGES.hasOwnProperty(enteredCode)) {
+          discountPercentage = PROMO_PERCENTAGES[enteredCode];
+          currentAppliedPromoCode = enteredCode;
+        } else if (!isNaN(enteredCode) && parseFloat(enteredCode) >= 0 && parseFloat(enteredCode) <= 100) {
+          // Permet la saisie directe d'un pourcentage (ex: "50" pour 50%)
+          discountPercentage = parseFloat(enteredCode);
+          currentAppliedPromoCode = `REDUCTION-${discountPercentage}%`;
+        } else {
+          currentAppliedPromoCode = "";
+          promoStatus.textContent = "Code promo ou pourcentage invalide";
+          promoStatus.className = "text-[11px] text-red-400 font-bold block";
+        }
+      } else {
+        currentAppliedPromoCode = "";
+        promoStatus.className = "text-[11px] hidden";
+      }
+
+      // Calcul de la déduction en CFA : pourcentage appliqué sur les 1 000 F de commission
+      const discountAmount = Math.round(BASE_COMMISSION * (discountPercentage / 100));
+      currentAppliedDiscount = discountAmount;
+
+      if (discountPercentage > 0) {
+        promoStatus.textContent = `Code ${currentAppliedPromoCode} appliqué (-${discountPercentage}% sur les 1000F de service = -${discountAmount} CFA)`;
+        promoStatus.className = "text-[11px] text-emerald-400 font-bold block";
+      }
+
+      // 5. Total Final
+      let totalXof = (roundedBaseXof + feeObj.fee) - discountAmount;
+      if (totalXof < 0) totalXof = 0;
+      currentCalculatedTotal = totalXof;
+
+      // Mise à jour de l'affichage UI
+      resRate.textContent = currency === 'XOF' ? '1 CFA = 1 CFA' : `1 ${currency} = ${rate} CFA`;
+      resBaseXof.textContent = `${roundedBaseXof.toLocaleString('fr-FR')} CFA`;
+      resFeeXof.textContent = feeObj.label;
+
+      if (discountAmount > 0) {
+        resDiscountRow.classList.remove('hidden');
+        resDiscountXof.textContent = `- ${discountAmount.toLocaleString('fr-FR')} CFA (${discountPercentage}%)`;
+      } else {
+        resDiscountRow.classList.add('hidden');
+      }
+
+      resTotalXof.textContent = `${totalXof.toLocaleString('fr-FR')} CFA`;
+      document.getElementById('modal-summary-amount').textContent = `${totalXof.toLocaleString('fr-FR')} CFA`;
+      document.getElementById('modal-summary-promo').textContent = currentAppliedPromoCode ? `${currentAppliedPromoCode} (-${discountAmount} CFA)` : "Aucun";
+    }
+
+    // Événements d'écoute
+    inputAmount.addEventListener('input', calculate);
+    selectCurrency.addEventListener('change', calculate);
+    inputPromo.addEventListener('input', calculate);
+    modalServiceInput.addEventListener('input', (e) => {
+      document.getElementById('modal-summary-service').textContent = e.target.value || "Non précisé";
+    });
+
+    // Gestion de la modale
+    function openOrderModal() {
+      calculate();
+      orderModal.classList.remove('hidden');
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+    }
+
+    // Génération du lien WhatsApp pré-rempli
+    function sendWhatsAppMessage() {
+      const phoneNumber = "22900000000"; // Ton numéro WhatsApp avec indicatif sans +
+      const service = modalServiceInput.value.trim() || "Abonnement / Service Digital";
+      const currency = selectCurrency.value;
+      const amountReq = inputAmount.value;
+
+      let promoInfo = currentAppliedPromoCode ? `\n- Code Promo : ${currentAppliedPromoCode} (-${currentAppliedDiscount} CFA)` : '';
+
+      const text = `Bonjour PayBridge,\n\nJe souhaite effectuer une commande :\n- Service : ${service}\n- Montant Requis : ${amountReq} ${currency}${promoInfo}\n- Total à payer calculé : ${currentCalculatedTotal.toLocaleString('fr-FR')} CFA\n\nMerci de me donner les instructions de paiement Mobile Money.`;
+
+      const encodedText = encodeURIComponent(text);
+      window.open(`https://wa.me/${phoneNumber}?text=${encodedText}`, '_blank');
+      closeOrderModal();
+    }
+
+    // Initialisation
+    calculate();
+  </script>
+</body>
+</html>
